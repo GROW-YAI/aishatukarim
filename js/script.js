@@ -1,5 +1,8 @@
 // // Function to fetch data from Google Sheets through backend
 function fetchContent() {
+    // Skip fetch if not needed or causing CORS issues
+    return;
+    
     fetch('https://ashfantastic.vercel.app/api/server') // Make a request to backend API
         .then(response => response.json())
         .then(data => {
@@ -27,15 +30,13 @@ function fetchContent() {
         .catch(error => {
             console.error('Error fetching Google Sheets data:', error);
 
-            // Set a default error message for pages
-            ['homepage', 'about', 'contact'].forEach(page => {
+            // Set a default error message for pages that don't have static content
+            // Skip 'about' and 'products' as they have static HTML content
+            ['homepage', 'contact'].forEach(page => {
                 populatePage(page, 'Sorry, content failed to load.', 'Sorry, content failed to load.', '');
             });
 
-            // Set fallback for product divs
-            for (let i = 0; i < 4; i++) {
-                populateProductDiv(i, 'Product Title', 'Product Description', ''); // Set static fallback
-            }
+            // Products have static HTML content, so no fallback needed
         });
 }
 
@@ -127,24 +128,86 @@ function getFallbackImage(productIndex) {
     return fallbackImages[productIndex]; // Default fallback if index is out of range
 }
 
-// Fetch the content when the page loads
-document.addEventListener('DOMContentLoaded', fetchContent);
+// Fetch the content and initialize everything when the page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Fetch content - wrapped in try-catch to prevent blocking
+    try {
+        fetchContent();
+    } catch (error) {
+        console.log('Content fetch skipped:', error);
+    }
 
-// Swiper js
-  var swiper = new Swiper(".mySwiper", {
-    spaceBetween: 30,
-    centeredSlides: true,
-    autoplay: {
-      delay: 3000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-  });
+    // Swiper js - only initialize if swiper container exists and Swiper is available
+    const swiperContainer = document.querySelector('.mySwiper');
+    if (swiperContainer && typeof Swiper !== 'undefined') {
+        try {
+            var swiper = new Swiper(".mySwiper", {
+                spaceBetween: 30,
+                centeredSlides: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: ".swiper-button-next",
+                    prevEl: ".swiper-button-prev",
+                },
+            });
+        } catch (error) {
+            console.log('Swiper initialization skipped:', error);
+        }
+    }
+
+    // Scroll to Top functionality
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    if (scrollToTopBtn) {
+        // Show button when user scrolls down 200px from the top
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 200) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Scroll to top when button is clicked
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinkItems = navLinks.querySelectorAll('a');
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    }
+});
   
