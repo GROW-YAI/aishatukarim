@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ash Fantastic Website</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
      <!-- Include font awesome library -->
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -21,30 +25,31 @@
     </section>
     <section id="nav-bar">
         <img src="./assets/ash-fantastic-tombrown-logo.jpg.jpg" alt="logo image">
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
         <div id="nav-links">
-            <span><a href="#home">Home</a></span>
-            <span><a href="#about">About Us</a></span>
-            <span><a href="#products">Products</a></span>
-            <span><a href="#reviews">Reviews</a></span>
-            <span><a href="#contact">Contact Us</a></span>
-            </div>
-        <span>Call Us: 0249971088 </span>
+            <span><a href="index.html" class="active">Home</a></span>
+            <span><a href="about.html">About Us</a></span>
+            <span><a href="products.html">Products</a></span>
+            <span><a href="contact.html">Contact Us</a></span>
+        </div>
+        <span class="phone-number">Call Us: 0249971088 </span>
     </section>
     <section id="hero">
         <div class="overlay"></div>
         <div class="text">
             <p>NOW YOU CAN FEEL THE ENERGY <br></p>
             <h1>Ready To Eat Tom Brown,<br>Just Add Water</h1>
-            <a href="#products">
+            <a href="products.html">
                 <button id="discover-button">DISCOVER MORE</button>
               </a>              
           </div>  
     </section>
     <section id="about">
-        <img id="about-image" src="./assets/pexels-polina-tankilevitch-3872350.jpg" alt="About Us Image" />
+        <img id="about-image" src="./assets/ash-fantastic-tombrown-logo.jpg.jpg" alt="About Us Image" />
            <div id="about-us">
                <h2>About Us</h2>
-               <p id="about-title">About Us</p>
                <p id="about-description">Ash Fantastic Tombrown is dedicated to providing ready-made, nourishing, and healthy tombrown made from a wholesome blend of maize, soybean, groundnut, and dates. Rich in antioxidants, high in fiber, and supportive of gut health, our product is especially designed for health-conscious individuals, particularly those managing diabetes and avoiding sugar.
 
                 We also cater to younger audiences who prefer a sweeter taste. To meet diverse preferences, our product comes in two variations: the date mix and the sugar mix.</p>
@@ -88,37 +93,37 @@
     <section id="reviews">
         <div class="swiper mySwiper">
             <div class="swiper-wrapper">
-              <div class="swiper-slide"><br><br>
-                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i><br>
+              <div class="swiper-slide">
+                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i>
                 <p class="review-text">
-                    This Tom Brown mix is a lifesaver for my busy mornings. It’s so easy to prepare, and the taste reminds me of my childhood. My kids love it too—it’s nutritious and filling, the perfect way to start our day.
-                </p><br><br>
-                <img class="images-one" src="./assets/bt-headshot.jpg"><br>
+                    This Tom Brown mix is a lifesaver for my busy mornings. It's so easy to prepare, and the taste reminds me of my childhood. My kids love it too—it's nutritious and filling, the perfect way to start our day.
+                </p>
+                <img class="images-one" src="./assets/bt-headshot.jpg">
                 <p class="magin-para">Comfort, Kumasi</p>
               </div>
-              <div class="swiper-slide"><br><br>
-                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i><br>
+              <div class="swiper-slide">
+                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i>
                 <p class="review-text">
-                    I’ve tried several Tom Brown mixes, but this one stands out. It’s smooth, flavorful, and doesn’t clump when cooked. It’s great with milk, and even better with groundnuts. Highly recommended!
-                </p><br><br>
-                <img class="images-one" src="./assets/pexels-akingbola-opeyemi-505464242-29559580.jpg"><br>
+                    I've tried several Tom Brown mixes, but this one stands out. It's smooth, flavorful, and doesn't clump when cooked. It's great with milk, and even better with groundnuts. Highly recommended!
+                </p>
+                <img class="images-one" src="./assets/pexels-akingbola-opeyemi-505464242-29559580.jpg">
                 <p class="magin-para">Kwame, Accra</p>
               </div>
-              <div class="swiper-slide"><br><br>
-                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i><br>
+              <div class="swiper-slide">
+                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i>
                 <p class="review-text">
-                    Tom Brown has been my go-to meal for both breakfast and late-night cravings. This mix is so rich and wholesome, you can taste the quality in every spoonful. I’ve even gifted it to friends, and they all keep asking for more!
-                </p><br><br>
-                <img class="images-one" src="./assets/pexels-darkshadephotos-18922740.jpg"><br>
+                    Tom Brown has been my go-to meal for both breakfast and late-night cravings. This mix is so rich and wholesome, you can taste the quality in every spoonful. I've even gifted it to friends, and they all keep asking for more!
+                </p>
+                <img class="images-one" src="./assets/pexels-darkshadephotos-18922740.jpg">
                 <p class="magin-para">Afia, Takoradi</p>
               </div>
-              <div class="swiper-slide"><br><br>
-                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i><br>
+              <div class="swiper-slide">
+                <i class="fa fa-quote-left fa-4x" aria-hidden="true"></i>
                 <p class="review-text">
-                    I’m very particular about my Tom Brown, and this mix hits all the right notes. The texture is perfect, and it’s fortified with all the right ingredients to keep me energized throughout the day. Definitely worth it!
-                </p><br><br>
-                <img class="images-one" src="./assets/pexels-ogproductionz-17243615.jpg"><br>
-                <p class="magin-para">Yaw, Tema</p>
+                    I'm very particular about my Tom Brown, and this mix hits all the right notes. The texture is perfect, and it's fortified with all the right ingredients to keep me energized throughout the day. Definitely worth it!
+                </p>
+                <img class="images-one" src="./assets/pexels-ogproductionz-17243615.jpg">
+                <p class="magin-para">Yaa, Tema</p>
               </div>
             </div>
             <div class="swiper-button-next"></div>
@@ -131,12 +136,18 @@
             <p>Contact Us</p>
                 <i class="fa fa-phone" aria-hidden="true"></i>0249971088
                 <i class="fa fa-envelope" aria-hidden="true"></i>karimaishatu6@gmail.com
-                <i class="fas fa-paper-plane"></i>Ejura-Sekyeredumase, Ghana
+                <i class="fas fa-map-marker-alt"></i>Ejura-Sekyeredumase, Ghana
         </span>
       </section>
     <footer>
         <p>&copy; 2024 Ash Fantastic. All rights reserved.</p>
     </footer>
+    
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="./js/script.js"></script>
 </body>
